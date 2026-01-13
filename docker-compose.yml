@@ -1,0 +1,36 @@
+services:
+  vllm-nfs-cpu:
+    build: .
+    image: vllm_nfs_cpu:latest
+    container_name: vllm_nfs_cpu
+    ports:
+      - "8000:8000"
+    
+    # 1. Volume Mapping (Must match the top-level name below)
+    volumes:
+      - nfs_storage:/mnt/nfs_storage
+      - ~/.cache/huggingface:/root/.cache/huggingface
+
+    environment:
+      - VLLM_TARGET_DEVICE=cpu
+      - OMP_NUM_THREADS=8
+      - VLLM_CPU_KVCACHE_SPACE=1
+    
+    # Privileged mode is often required for NFS mounting
+    privileged: true
+
+    command: >
+      "Qwen/Qwen2.5-1.5B-Instruct"
+      --enable-prefix-caching
+      --max-model-len 8192
+      --dtype float32
+      --enforce-eager
+
+# 2. Top-Level Volume Definition (This was likely missing or named differently)
+volumes:
+  nfs_storage:  # <--- This name MUST match the service volume above
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=192.168.202.29,rw,nolock,hard,nointr"
+      device: ":/vllm"
