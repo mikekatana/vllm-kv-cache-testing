@@ -5,6 +5,8 @@ Needs Docker Compose V2 Plugin installed
 Python3 >3.10
 Local Docker Registry
 
+--> The Image supports CPU and GPUs
+
 # How to run
 First Build the Image
 
