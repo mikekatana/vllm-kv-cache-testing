@@ -9,13 +9,13 @@ Local Docker Registry
 
 # How to run
 First Build the Image
-
+```
 sudo docker build -f Dockerfile .
-
+```
 Second Bring Up the Cluster from the Compose File
-
+```
 sudo docker compose up --build
-
+```
 # How to Generate Load
 
 Run the python3 vllm-pi-cached.py Script | Creates sharable tokens to show the kv cache effect
