@@ -18,4 +18,5 @@ sudo docker compose up --build
 
 # How to Generate Load
 
-Run the python3 vllm-cache-nfs.py Script
+Run the python3 vllm-pi-cached.py Script | Creates sharable tokens to show the kv cache effect
+Run the python3 vllm-piu-unique.py script | creates unique tokens to show that in this kv-cache has no effect.
